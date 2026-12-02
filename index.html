@@ -379,7 +379,7 @@ html{scroll-padding-top:calc(var(--strip-h,38px) + 84px)}
     <nav class="nav" aria-label="主要">
       <a href="#sets">套裝優惠</a>
       <a href="#kit">冬季系列</a>
-      <a href="#hoodie">衛衣</a>
+      <a href="#hoodie" data-hide-if="hoodie-2023">衛衣</a>
       <a href="#socks">運動襪</a>
       <a href="#gear">器材</a>
       <a href="#" data-open-sizes>尺碼指南</a>
@@ -424,7 +424,7 @@ html{scroll-padding-top:calc(var(--strip-h,38px) + 84px)}
   <section class="sec" id="sets" aria-labelledby="setsTitle">
     <div class="sec-head">
       <div><p class="eyebrow">Bundle &amp; Save</p><h2 id="setsTitle">套裝優惠</h2></div>
-      <p>毋須另選套裝：將單品加入購物車，系統會自動以最優惠的套裝價計算。<span data-early><br><b>早鳥優惠價至 12月15號（星期二）晚上 11:59</b>，12月16號起恢復原價。</span></p>
+      <p>毋須另選套裝：將單品加入購物車，系統會自動以最優惠的套裝價計算。<span data-early><br><b>早鳥優惠價至 <span data-early-end>12月15號（星期二）晚上 11:59</span></b>，<span data-early-after>12月16號起</span>恢復原價。</span></p>
     </div>
     <div class="bundles">
       <button type="button" class="bundle hero-b" data-goto="kit" data-bundle="set3">
@@ -456,7 +456,7 @@ html{scroll-padding-top:calc(var(--strip-h,38px) + 84px)}
     <div class="grid" id="gridKit"></div>
   </section>
 
-  <section class="sec" id="hoodie" aria-labelledby="hoodieTitle">
+  <section class="sec" id="hoodie" aria-labelledby="hoodieTitle" data-hide-if="hoodie-2023">
     <div class="feature">
       <div class="feature-art">
         <span class="stamp">EST. 2023</span>
@@ -467,7 +467,7 @@ html{scroll-padding-top:calc(var(--strip-h,38px) + 84px)}
         <h2 id="hoodieTitle">AIM HIGH<br>JUMP HIGH 親子衛衣</h2>
         <p>INITIATE SPORTS 親子衛衣再度推出。童裝 110 至 150、成人 S 至 3XL，家長與小朋友可穿着同款。燕麥灰配墨綠色 AIM HIGH JUMP HIGH 印花，設袋鼠袋。</p>
         <p class="warmth">重磅抓絨內裏，保暖度高：建議於氣溫 <b>18°C 以下</b>穿着，天氣和暖時或會感到悶熱。</p>
-        <div class="pricebox"><span class="price">HK$199</span><span class="deal">2 件或以上每件 HK$179・親子兩件 HK$358</span></div>
+        <div class="pricebox"><span class="price" data-pprice="hoodie-2023">HK$199</span><span class="deal">2 件或以上每件 HK$179・親子兩件 HK$358</span></div>
         <div class="thumbs">
           <button type="button" data-open="hoodie-2023" aria-label="查看印花特寫"><img alt="" src="img/hoodie_print.jpg?v=26d89eba" data-img="hoodie_print.jpg" loading="lazy" decoding="async"></button>
           <button type="button" data-open="hoodie-2023" aria-label="查看實拍"><img alt="" src="img/hoodie_front.jpg?v=6ced8b7d" data-img="hoodie_front.jpg" loading="lazy" decoding="async"></button>
@@ -623,25 +623,148 @@ const PRODUCTS = [{"id": "winter-ls-top", "sku": "IS-W26-LST", "category": "wint
 const SIZES = {"status": "provisional", "note": "貨品售出後不設換碼及退貨，請於訂購前核對尺碼。衣服採用國際尺碼，請以身高為主要參考選擇；尺寸為平鋪量度（胸闊、腰闊等為半圍），單位為 cm，或有 1–3 cm 誤差。", "tops": {"title": "冬季長袖訓練服", "columns": ["尺碼", "參考身高 (cm)", "參考體重 (kg)", "衫長", "胸闊", "袖長"], "note": "長袖訓練服尺碼與新款短袖訓練服相同，只是袖長不同；可參照小朋友現時穿着的新款短袖訓練服尺碼選擇。 長袖、外套及訓練長褲尺碼表各有不同，同一尺碼的參考身高未必一致，請逐件對照身高選擇。", "rows": [["7XS", "100–109", "15–16", 45, 35, 42.5], ["6XS", "110–119", "17–21", 48, 37, 45.5], ["5XS", "120–129", "18–24", 52, 40, 48.5], ["4XS", "130–139", "22–26", 56, 43, 51.5], ["3XS", "140–149", "24–34", 60, 47, 54.5], ["2XS", "150–155", "26–38", 65, 50, 57.5], ["XS", "155–165", "40–50", 66.5, 48.5, 58], ["S", "165–170", "50–60", 68.5, 50.5, 59], ["M", "170–175", "60–65", 70.5, 52.5, 60], ["L", "175–180", "65–75", 72.5, 54.5, 61]]}, "pants": {"title": "黑色訓練長褲", "columns": ["尺碼", "參考身高 (cm)", "參考體重 (kg)", "褲長", "腰闊（拉開量）", "坐闊", "褲腳闊"], "note": "長袖、外套及訓練長褲尺碼表各有不同，同一尺碼的參考身高未必一致，請逐件對照身高選擇。", "rows": [["7XS", "110–119", "17–21", 68, 21, 41, 9.3], ["6XS", "120–129", "18–24", 73, 23, 43, 9.9], ["5XS", "130–139", "22–26", 78, 25, 45, 10.5], ["4XS", "140–149", "24–34", 83, 27, 47, 11.1], ["3XS", "150–155", "26–38", 88, 29, 49, 11.7], ["2XS", "155–165", "40–50", 93, 31, 51, 12.3], ["XS", "165–170", "50–60", 94, 31, 52, 12.3], ["S", "170–175", "60–65", 97, 33, 54, 12.9], ["M", "175–180", "65–75", 100, 35, 56, 13.5], ["L", "180–185", "75–85", 103, 37, 58, 14.1]]}, "socks": {"title": "白色運動襪", "columns": ["尺碼", "適合鞋碼（歐碼）", "參考身高 (cm)", "襪底長度（平放）", "襪筒長度（平放）", "襪底長度（拉伸範圍）", "襪筒長度（拉伸範圍）"], "note": "貨品售出後不設換碼及退貨。請以鞋碼為主要參考：鞋碼 34 或以下選兒童均碼，35 或以上選成人均碼。尺寸單位為 cm，為人手平放量度，拉伸範圍視乎布料彈性，或有 1–3 cm 誤差。", "rows": [["兒童均碼", "26–34", "100–140", "16", "34", "16–26", "34–47"], ["成人均碼", "35–45", "150–190", "22", "48", "21–33", "46–59"]]}, "jacket": {"title": "冬季立領外套", "columns": ["尺碼", "參考身高 (cm)", "參考體重 (kg)", "衫長", "胸闊", "袖長"], "note": "長袖、外套及訓練長褲尺碼表各有不同，同一尺碼的參考身高未必一致，請逐件對照身高選擇。", "rows": [["7XS", "110–119", "17–21", 42, 35, 43], ["6XS", "120–129", "18–24", 46, 38, 48], ["5XS", "130–139", "22–26", 50, 41, 53], ["4XS", "140–149", "24–34", 54, 44, 59], ["3XS", "150–155", "26–38", 58, 47, 65], ["2XS", "155–165", "40–50", 62, 50, 70], ["XS", "165–170", "50–60", 61, 49, 73], ["S", "170–175", "60–65", 63.5, 51, 75], ["M", "175–180", "65–75", 66, 53, 77], ["L", "180–185", "75–85", 68.5, 55, 79]]}, "hoodie": {"title": "AIM HIGH JUMP HIGH 親子衛衣", "columns": ["尺碼", "參考身高 (cm)", "參考體重 (kg)", "衫長", "胸闊", "膊闊", "袖長"], "note": "貨品售出後不設換碼及退貨。衛衣為寬鬆版型，尺寸與訓練服不同。尺碼以身高為主要參考，體重作輔助參考；尺寸為平鋪人手量度，單位為 cm，或有 1–3 cm 誤差。", "rows": [["110", "110–115", "15–22.5", "44", "45", "41", "40"], ["120", "115–125", "22.5–27.5", "49", "48", "45", "45"], ["130", "125–135", "27.5–35", "54", "51.5", "48", "50"], ["140", "135–145", "35–40", "58", "54.5", "52", "55"], ["150", "145–160", "40–50", "62", "57.5", "55", "58"], ["S", "160–170", "50–55", "65", "60", "63", "53"], ["M", "170–175", "60–65", "67", "62.5", "65", "54"], ["L", "175–180", "70–75", "69", "65", "67", "55"], ["XL", "180–185", "80–85", "71", "67.5", "69", "56"], ["2XL", "185–190", "90–100", "73", "70.5", "71", "57"], ["3XL", "190–210", "105–115", "75", "73.5", "73", "58"]]}};
 const IMAGES = {"jacket_back.png":"img/jacket_back.webp?v=c5b17e6f","jacket_front.png":"img/jacket_front.webp?v=e766e10c","pants_back.png":"img/pants_back.webp?v=1c73d992","pants_front.png":"img/pants_front.webp?v=f9d63e98","tee_back.png":"img/tee_back.webp?v=66ba6c2b","tee_front.png":"img/tee_front.webp?v=ba63e2b3","socks_1_outer.png":"img/socks_1_outer.webp?v=1855e88d","socks_1_inner.png":"img/socks_1_inner.webp?v=0925c2aa","socks_2_outer.png":"img/socks_2_outer.webp?v=55e14072","socks_2_inner.png":"img/socks_2_inner.webp?v=5146750f","socks_3_outer.png":"img/socks_3_outer.webp?v=5bcbf2d9","socks_3_inner.png":"img/socks_3_inner.webp?v=34a533d3","socks_4_outer.png":"img/socks_4_outer.webp?v=910ec816","socks_4_inner.png":"img/socks_4_inner.webp?v=2b216c8e","hoodie_front.jpg":"img/hoodie_front.jpg?v=6ced8b7d","hoodie_print.jpg":"img/hoodie_print.jpg?v=26d89eba","hoodie_side.jpg":"img/hoodie_side.jpg?v=5d658e53","hoodie_pocket.jpg":"img/hoodie_pocket.jpg?v=7f76cdc3","white_tee_front.png":"img/white_tee_front.webp?v=bdba921b","white_jacket_front.png":"img/white_jacket_front.webp?v=94fd43e0","hoodie_render.png":"img/hoodie_render.webp?v=b9d37893","d_winter-ls-top_0.jpg":"img/d_winter-ls-top_0.jpg?v=c71d0c4c","d_winter-ls-top_1.jpg":"img/d_winter-ls-top_1.jpg?v=904ac5d4","d_winter-ls-top_2.jpg":"img/d_winter-ls-top_2.jpg?v=a2c60522","d_winter-jacket_0.jpg":"img/d_winter-jacket_0.jpg?v=fc1f502b","d_winter-jacket_1.jpg":"img/d_winter-jacket_1.jpg?v=f43b7bba","d_winter-jacket_2.jpg":"img/d_winter-jacket_2.jpg?v=475010eb","d_winter-jacket_3.jpg":"img/d_winter-jacket_3.jpg?v=6f405826","d_jogger-pants_0.jpg":"img/d_jogger-pants_0.jpg?v=7fa967f5","d_jogger-pants_1.jpg":"img/d_jogger-pants_1.jpg?v=3063b26c","d_jogger-pants_2.jpg":"img/d_jogger-pants_2.jpg?v=7a50ac77","d_socks-1_0.jpg":"img/d_socks-1_0.jpg?v=e3435e4d","d_socks-1_1.jpg":"img/d_socks-1_1.jpg?v=e5bdc1a7","d_socks-1_2.jpg":"img/d_socks-1_2.jpg?v=bcef00fd","d_socks-2_0.jpg":"img/d_socks-2_0.jpg?v=6c8ef52b","d_socks-2_1.jpg":"img/d_socks-2_1.jpg?v=f01f35d1","d_socks-2_2.jpg":"img/d_socks-2_2.jpg?v=a50f4ab1","d_socks-3_0.jpg":"img/d_socks-3_0.jpg?v=c0e5c819","d_socks-3_1.jpg":"img/d_socks-3_1.jpg?v=6ada8f15","d_socks-3_2.jpg":"img/d_socks-3_2.jpg?v=a15aae6c","d_socks-4_0.jpg":"img/d_socks-4_0.jpg?v=7c1c4c79","d_socks-4_1.jpg":"img/d_socks-4_1.jpg?v=99b2b87a","d_socks-4_2.jpg":"img/d_socks-4_2.jpg?v=bd840747","d_hoodie-2023_0.jpg":"img/d_hoodie-2023_0.jpg?v=e306da24","d_hoodie-2023_1.jpg":"img/d_hoodie-2023_1.jpg?v=311363f4","d_hoodie-2023_2.jpg":"img/d_hoodie-2023_2.jpg?v=eadef371","d_hoodie-2023_3.jpg":"img/d_hoodie-2023_3.jpg?v=d4491e54","gear_beadrope":"img/gear_beadrope.jpg?v=aca4438d","gear_canvasbag":"img/gear_canvasbag.jpg?v=bb752a9b","gear_speedrope":"img/gear_speedrope.jpg?v=644af972","gear_wirerope":"img/gear_wirerope.jpg?v=98153188","gear_pickleset":"img/gear_pickleset.jpg?v=d9c7baef"};
 const WA = '85263317403';
-const EARLY_END = new Date('2026-12-15T23:59:59+08:00');
-const EARLY = Date.now() <= EARLY_END.getTime();
-PRODUCTS.forEach(p => { if (p.price_early) p.price_hkd = EARLY ? p.price_early : p.price_regular; });
+/* SHOP-PRICING:BEGIN — 價目及計價（不涉及畫面；tools/check-shop-pricing.mjs 以同一購物車核對網頁與網店收單後端金額一致） */
+/* SHOP-CMS-CORE:BEGIN — 網店價目覆寫規則（#11 app_shop）。網店網頁 index.html 與網店收單後端（shop-backend-patch.gs）逐字相同，
+   tools/check-shop-pricing.mjs 核對兩邊一致；只用 ES5，Apps Script 及瀏覽器皆可執行。修改時兩邊必須同步。
+   規則：按商品代碼配對；早鳥價＋原價（皆為 1–50000 整數且早鳥價不高於原價）→ 按早鳥截止日選用；否則「價錢」→ 早鳥及原價相同；
+   其餘情況沿用內建價目。運動襪按組合規則（單對／3 對）計價，不受覆寫。早鳥截止日 YYYY-MM-DD → 當日 23:59:59（香港時間）；
+   空白 → 不設早鳥；欠缺或格式不符 → 沿用內建。hidden:true → 下架（網頁不顯示、後端不接受落單）。 */
+var SHOP_CMS_URL = 'https://script.google.com/macros/s/AKfycbxzzac6FfgGka9220y26AqbCkN4AIMsFwCqB_G-X6tN0-5gzcBIQ60mAU4j-8npduEB/exec?action=home';
+function shopCmsMoney_(v) { return typeof v === 'number' && isFinite(v) && v >= 1 && v <= 50000 && Math.floor(v) === v; }
+function shopCmsParse_(home) {
+  var rows = home && home.settings, raw = null, v = null, i, m, out, p, it, t;
+  if (!rows || typeof rows.length !== 'number') return null;
+  for (i = 0; i < rows.length; i++) if (rows[i] && rows[i].key === 'app_shop') { raw = rows[i].value; break; }
+  if (raw == null || raw === '') return null;
+  if (typeof raw === 'string') { try { v = JSON.parse(raw); } catch (e) { return null; } } else v = raw;
+  if (!v || typeof v !== 'object' || v.v !== 1 || !v.products || typeof v.products.length !== 'number') return null;
+  out = { earlyEnd: null, hasEnd: false, items: {} };
+  if (typeof v.earlyUntil === 'string') {
+    if (v.earlyUntil === '') { out.earlyEnd = 0; out.hasEnd = true; }
+    else {
+      m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.earlyUntil);
+      if (m) { t = Date.UTC(+m[1], +m[2] - 1, +m[3], 15, 59, 59); if (new Date(t).getUTCDate() === +m[3] && new Date(t).getUTCMonth() === +m[2] - 1) { out.earlyEnd = t; out.hasEnd = true; } }
+    }
+  }
+  for (i = 0; i < v.products.length; i++) {
+    p = v.products[i];
+    if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(p.id) || Object.prototype.hasOwnProperty.call(out.items, p.id)) continue;
+    it = { hidden: p.hidden === true, early: null, regular: null };
+    if (p.category !== 'socks' && !/^socks-/.test(p.id)) {
+      if (shopCmsMoney_(p.price_early) && shopCmsMoney_(p.price_regular) && p.price_early <= p.price_regular) { it.early = p.price_early; it.regular = p.price_regular; }
+      else if (shopCmsMoney_(p.price_hkd)) { it.early = p.price_hkd; it.regular = p.price_hkd; }
+    }
+    out.items[p.id] = it;
+  }
+  return out;
+}
+function shopCmsUnit_(ov, id, baseEarly, baseRegular) {
+  var it = ov && ov.items && Object.prototype.hasOwnProperty.call(ov.items, id) ? ov.items[id] : null;
+  return it && it.early != null && it.regular != null ? { early: it.early, regular: it.regular } : { early: baseEarly, regular: baseRegular };
+}
+function shopCmsEarlyEnd_(ov, baseEndMs) { return ov && ov.hasEnd ? ov.earlyEnd : baseEndMs; }
+function shopCmsHidden_(ov, id) { return !!(ov && ov.items && Object.prototype.hasOwnProperty.call(ov.items, id) && ov.items[id].hidden); }
+/* SHOP-CMS-CORE:END */
+/* 內建價目（後備）：#11 app_shop 讀不到或格式不符時使用 */
+const BASE_EARLY_END = new Date('2026-12-15T23:59:59+08:00').getTime();
+const BASE_PRICES = {};
+PRODUCTS.forEach(p => { BASE_PRICES[p.id] = { early: p.price_early != null ? p.price_early : p.price_hkd, regular: p.price_regular != null ? p.price_regular : p.price_hkd, tiered: p.price_early != null }; });
+const BUNDLES = [{"id": "set3", "label": "冬季三件套", "items": ["winter-ls-top", "winter-jacket", "jogger-pants"], "price_hkd": 420, "price_early": 420, "price_regular": 480}, {"id": "set2", "label": "外套＋訓練長褲", "items": ["winter-jacket", "jogger-pants"], "price_hkd": 320, "price_early": 320, "price_regular": 370}, {"id": "set_tp", "label": "長袖＋訓練長褲", "items": ["winter-ls-top", "jogger-pants"], "price_hkd": 260, "price_early": 260, "price_regular": 300}];
+let EARLY_END = new Date(BASE_EARLY_END), EARLY = Date.now() <= BASE_EARLY_END, SHOP_OV = null;
+/* 套用價目：ov＝shopCmsParse_ 結果（null＝內建）。設有早鳥價的商品按截止日選用；下架商品標記 hidden。 */
+function shopApplyPricing(ov, nowMs) {
+  SHOP_OV = ov || null;
+  EARLY_END = new Date(shopCmsEarlyEnd_(SHOP_OV, BASE_EARLY_END)); EARLY = nowMs <= EARLY_END.getTime();
+  PRODUCTS.forEach(p => {
+    const b = BASE_PRICES[p.id], u = shopCmsUnit_(SHOP_OV, p.id, b.early, b.regular);
+    if (b.tiered || u.early !== u.regular) { p.price_early = u.early; p.price_regular = u.regular; p.price_hkd = EARLY ? u.early : u.regular; }
+    else { p.price_early = null; p.price_regular = null; p.price_hkd = u.regular; }
+    p.hidden = shopCmsHidden_(SHOP_OV, p.id);
+  });
+  BUNDLES.forEach(b => { b.price_hkd = EARLY ? b.price_early : b.price_regular; });
+}
+const SOCK_PACKS = [[3, 99], [1, 39]];
+function sockPrice(n) {
+  // cheapest mix of 4-pair, 3-pair and single prices
+  const best = [{ total: 0, p4: 0, p3: 0, p1: 0 }];
+  for (let i = 1; i <= n; i++) {
+    let b = null;
+    SOCK_PACKS.forEach(([q, pr]) => {
+      if (q > i) return;
+      const prev = best[i - q], tot = prev.total + pr;
+      if (!b || tot < b.total) b = { total: tot, p4: prev.p4 + (q === 4), p3: prev.p3 + (q === 3), p1: prev.p1 + (q === 1) };
+    });
+    best.push(b);
+  }
+  return best[n];
+}
+function totals(list) {
+  const items = list || cart;
+  const count = {}; let sockQty = 0, hoodieQty = 0, bagQty = 0, kitSingles = 0;
+  items.forEach(c => { const p = PRODUCTS.find(x => x.id === c.id); if (!p) return;
+    if (p.category === 'socks') sockQty += c.qty; else if (p.category === 'hoodie') hoodieQty += c.qty; else if (p.id === 'gear-canvasbag') bagQty += c.qty; else count[p.id] = (count[p.id] || 0) + c.qty; });
+  const sets = [];
+  const unit = id => PRODUCTS.find(x => x.id === id).price_hkd;
+  const T = 'winter-ls-top', J = 'winter-jacket', Pn = 'jogger-pants';
+  const t0 = count[T] || 0, j0 = count[J] || 0, p0 = count[Pn] || 0;
+  const B3 = BUNDLES.find(b => b.id === 'set3'), B2 = BUNDLES.find(b => b.id === 'set2'), Bt = BUNDLES.find(b => b.id === 'set_tp');
+  let best = null;
+  for (let a = 0; a <= Math.min(t0, j0, p0); a++)
+    for (let b = 0; b <= Math.min(j0 - a, p0 - a); b++)
+      for (let c = 0; c <= Math.min(t0 - a, p0 - a - b); c++) {
+        const cost = a * B3.price_hkd + b * B2.price_hkd + c * Bt.price_hkd + (t0 - a - c) * unit(T) + (j0 - a - b) * unit(J) + (p0 - a - b - c) * unit(Pn);
+        if (!best || cost < best.cost) best = { cost, a, b, c };
+      }
+  if (best) [[B3, best.a], [B2, best.b], [Bt, best.c]].forEach(([B, n]) => {
+    if (n > 0) { sets.push({ label: B.label, n, price: B.price_hkd }); B.items.forEach(id => { count[id] -= n; }); }
+  });
+  const singles = [];
+  Object.entries(count).forEach(([id, n]) => { if (n > 0) { const p = PRODUCTS.find(x => x.id === id); singles.push({ label: p.name_zh, n, price: p.price_hkd }); } });
+  const kitQty = items.reduce((a, c) => { const p = PRODUCTS.find(x => x.id === c.id); return a + (p && p.category === 'winter-kit' ? c.qty : 0); }, 0);
+  const kitTotal = sets.reduce((a, s) => a + s.n * s.price, 0) + singles.reduce((a, s) => a + s.n * s.price, 0);
+  const sp = sockPrice(sockQty);
+  const bundles = sp.p4 + sp.p3, sockTotal = sp.total;
+  const hp = PRODUCTS.find(x => x.category === 'hoodie');
+  const hoodieEach = hoodieQty >= hp.promo.min ? hp.promo.each : hp.price_hkd, hoodieTotal = hoodieQty * hoodieEach;
+  const bagP = PRODUCTS.find(x => x.id === 'gear-canvasbag'), bag3P = 50;
+  const bag3 = Math.floor(bagQty / 3), bagTotal = bag3 * bag3P + (bagQty % 3) * bagP.price_hkd;
+  return { sockQty, kitQty, bundles, sockTotal, sockPacks: sp, sets, singles, kitTotal, hoodieQty, hoodieEach, hoodieTotal, bagQty, bag3, bagTotal, grand: kitTotal + sockTotal + hoodieTotal + bagTotal };
+}
+/* SHOP-PRICING:END */
+const SHOP_CMS_CACHE = 'is-shop-cms-v1';
+(function () { try { const c = JSON.parse(localStorage.getItem(SHOP_CMS_CACHE) || 'null'); if (c && c.t && Date.now() - c.t < 864e5 && c.home) SHOP_OV = shopCmsParse_(c.home); } catch (e) { SHOP_OV = null; } })();
+shopApplyPricing(SHOP_OV, Date.now());
+/* 早鳥日期文字（香港時間），隨早鳥截止日自動更新 */
+const WD = ['日', '一', '二', '三', '四', '五', '六'];
+function hkParts(ms) { const d = new Date(ms + 8 * 3600e3); return { m: d.getUTCMonth() + 1, d: d.getUTCDate(), w: WD[d.getUTCDay()] }; }
+function earlyEndText() { const x = hkParts(EARLY_END.getTime()); return `${x.m}月${x.d}號（星期${x.w}）晚上 11:59`; }
+function earlyEndShort() { const x = hkParts(EARLY_END.getTime()); return `${x.m}月${x.d}號`; }
+function afterText() { const x = hkParts(EARLY_END.getTime() + 1000); return `${x.m}月${x.d}號起`; }
+function syncEarlyText() {
+  document.querySelectorAll('[data-early]').forEach(e => { e.hidden = !EARLY; });
+  document.querySelectorAll('[data-early-end]').forEach(e => { e.textContent = earlyEndText(); });
+  document.querySelectorAll('[data-early-after]').forEach(e => { e.textContent = afterText(); });
+  document.querySelectorAll('[data-pprice]').forEach(e => { const p = PRODUCTS.find(x => x.id === e.dataset.pprice); if (p) e.textContent = priceText(p); });
+  document.querySelectorAll('[data-hide-if]').forEach(e => { const p = PRODUCTS.find(x => x.id === e.dataset.hideIf); e.hidden = !!(p && p.hidden); });
+}
 function syncStrip() { const s = document.getElementById('strip'); const h = s ? s.offsetHeight : 0; document.documentElement.style.setProperty('--strip-h', h + 'px'); }
 window.addEventListener('resize', syncStrip);
-(function () {
-  const s = document.getElementById('strip');
-  document.querySelectorAll('[data-early]').forEach(e => { e.hidden = !EARLY; });
+let stripTimer = 0;
+function renderStrip() {
+  const s = document.getElementById('strip'); clearInterval(stripTimer); s.classList.remove('static', 'paused');
+  syncEarlyText();
   if (!EARLY) { s.innerHTML = '<b>冬季訓練系列現正發售</b>　套裝優惠・課堂交收・FPS／現金'; s.classList.add('static'); syncStrip(); return; }
+  const B = id => BUNDLES.find(b => b.id === id), aft = afterText();
   const items = [
     '<span class="hot">早鳥優惠倒數</span><b class="cd"></b>',
-    '冬季三件套早鳥優惠價 <b>HK$420</b> <span class="after">12月16號起 $480</span>',
-    '外套＋訓練長褲 <b>HK$320</b> <span class="after">12月16號起 $370</span>',
-    '長袖＋訓練長褲 <b>HK$260</b> <span class="after">12月16號起 $300</span>',
+    `冬季三件套早鳥優惠價 <b>HK$${B('set3').price_early}</b> <span class="after">${aft} $${B('set3').price_regular}</span>`,
+    `外套＋訓練長褲 <b>HK$${B('set2').price_early}</b> <span class="after">${aft} $${B('set2').price_regular}</span>`,
+    `長袖＋訓練長褲 <b>HK$${B('set_tp').price_early}</b> <span class="after">${aft} $${B('set_tp').price_regular}</span>`,
     '跳繩及訓練器材現已上架・拍子繩設<b>成人款</b>',
-    '早鳥優惠價至 <b>12月15號（星期二）晚上 11:59</b>',
+    `早鳥優惠價至 <b>${earlyEndText()}</b>`,
   ];
   const run = items.map(t => `<span class="mq-item">${t}</span>`).join('<span class="mq-dot" aria-hidden="true">●</span>');
-  s.innerHTML = `<p class="sr-only">冬季訓練系列早鳥優惠，至 12月15號晚上 11:59。</p><button type="button" class="mq-toggle" aria-pressed="false" aria-label="暫停橫額">❚❚</button><div class="mq" aria-hidden="true"><div class="mq-track"><div class="mq-run">${run}<span class="mq-dot">●</span></div><div class="mq-run">${run}<span class="mq-dot">●</span></div></div></div>`;
+  s.innerHTML = `<p class="sr-only">冬季訓練系列早鳥優惠，至 ${earlyEndShort()}晚上 11:59。</p><button type="button" class="mq-toggle" aria-pressed="false" aria-label="暫停橫額">❚❚</button><div class="mq" aria-hidden="true"><div class="mq-track"><div class="mq-run">${run}<span class="mq-dot">●</span></div><div class="mq-run">${run}<span class="mq-dot">●</span></div></div></div>`;
   const p2 = n => String(n).padStart(2, '0');
   function tick() {
     const ms = EARLY_END - Date.now();
@@ -650,12 +773,11 @@ window.addEventListener('resize', syncStrip);
     const txt = `${d} 日 ${p2(h)}:${p2(m)}:${p2(sec)}`;
     s.querySelectorAll('.cd').forEach(el => { el.textContent = txt; });
   }
-  tick(); setInterval(tick, 1000);
+  tick(); stripTimer = setInterval(tick, 1000);
   const tg = s.querySelector('.mq-toggle');
   tg.addEventListener('click', () => { const p = s.classList.toggle('paused'); tg.setAttribute('aria-pressed', p); tg.setAttribute('aria-label', p ? '播放橫額' : '暫停橫額'); tg.textContent = p ? '▶' : '❚❚'; });
-  document.querySelectorAll('[data-early]').forEach(e => { e.hidden = !EARLY; });
-})();
-syncStrip();
+  syncStrip();
+}
 
 const $ = (s, r = document) => r.querySelector(s);
 const img = n => IMAGES[n] || '';
@@ -665,7 +787,7 @@ document.querySelectorAll('[data-img]').forEach(el => { el.src = img(el.dataset.
 
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('is-cart') || '[]'); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
-cart = cart.filter(c => c && PRODUCTS.some(p => p.id === c.id && p.sizes.includes(c.size)))
+cart = cart.filter(c => c && PRODUCTS.some(p => p.id === c.id && !p.hidden && p.sizes.includes(c.size)))
   .map(c => ({ id: c.id, size: c.size, qty: Math.min(99, Math.max(1, Math.floor(Number(c.qty)) || 1)) }));
 function saveCart() { try { localStorage.setItem('is-cart', JSON.stringify(cart)); } catch (e) {} updateCart(); }
 
@@ -676,20 +798,21 @@ function tile(p) {
   b.setAttribute('aria-label', p.name_zh + '，查看詳情');
   b.innerHTML = `<div class="tile-img${p.crop ? ' cropbox' : ''}">${p.badge ? `<span class="badge-new ${p.badge_cls || ''}">${p.badge}</span>` : ''}${p.img_note ? `<span class="img-note">${p.img_note}</span>` : ''}<img${p.crop ? ` style="${cropStyle(p.crop)}"` : (p.fit ? ` style="object-fit:${p.fit}"` : '')} alt="" loading="lazy" src="${img(p.images[0])}"></div>
     <div class="tile-body"><div class="tile-name"></div><div class="tile-sum"></div>
-    <div class="tile-foot"><div class="price">${p.price_early && EARLY ? '<span class="eb">早鳥優惠價</span>' : ''}${priceText(p)}<small>／${p.unit || '件'}</small>${p.price_early && EARLY ? `<span class="after">12月16號起 HK$${p.price_regular}</span>` : ''}</div>${p.promo ? `<span class="promo">${p.promo.label}</span>` : ''}</div></div>`;
+    <div class="tile-foot"><div class="price">${p.price_early && EARLY ? '<span class="eb">早鳥優惠價</span>' : ''}${priceText(p)}<small>／${p.unit || '件'}</small>${p.price_early && EARLY ? `<span class="after">${afterText()} HK$${p.price_regular}</span>` : ''}</div>${p.promo ? `<span class="promo">${p.promo.label}</span>` : ''}</div></div>`;
   b.querySelector('.tile-name').textContent = p.name_zh;
   b.querySelector('.tile-sum').textContent = p.summary;
   b.addEventListener('click', () => openProduct(p.id));
   return b;
 }
-PRODUCTS.filter(p => p.category === 'winter-kit').forEach(p => $('#gridKit').appendChild(tile(p)));
-PRODUCTS.filter(p => p.category === 'socks').forEach(p => $('#gridSocks').appendChild(tile(p)));
-PRODUCTS.filter(p => p.category === 'gear').forEach(p => $('#gridGear').appendChild(tile(p)));
+function renderGrids() {
+  [['winter-kit', '#gridKit'], ['socks', '#gridSocks'], ['gear', '#gridGear']].forEach(([cat, sel]) => { const g = $(sel); g.innerHTML = ''; PRODUCTS.filter(p => p.category === cat && !p.hidden).forEach(p => g.appendChild(tile(p))); });
+  if (typeof window.shopMarkSold === 'function') window.shopMarkSold();
+}
 document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.goto).scrollIntoView()));
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openProduct(b.dataset.open)));
 /* 深層連結：?p=<商品 id> 直接開啟該商品（家長 App「網店」分頁使用）；?sec=gear|socks|kit 捲至該系列 */
 (function () { try { const q = new URLSearchParams(location.search), pid = q.get('p'), sec = { gear: 'gridGear', socks: 'gridSocks', kit: 'gridKit' }[q.get('sec') || ''];
-  if (pid && PRODUCTS.some(p => p.id === pid)) setTimeout(() => openProduct(pid), 60);
+  if (pid && PRODUCTS.some(p => p.id === pid && !p.hidden)) setTimeout(() => openProduct(pid), 60);
   else if (sec && document.getElementById(sec)) setTimeout(() => document.getElementById(sec).scrollIntoView(), 60); } catch (e) {} })();
 
 let cur = null, qty = 1;
@@ -698,8 +821,7 @@ function openProduct(id) {
   $('#pdHeadTitle').textContent = cur.category === 'socks' ? '運動襪' : cur.category === 'hoodie' ? '親子衛衣' : cur.category === 'gear' ? '跳繩及器材' : '冬季訓練系列';
   $('#pdTitle').textContent = cur.name_zh;
   $('#pdEn').textContent = cur.name_en;
-  $('#pdPrice').innerHTML = (cur.price_early && EARLY ? '<span class="eb">早鳥優惠價</span>' : '') + priceText(cur) + `<small>／${cur.unit || '件'}</small>` + (cur.price_early && EARLY ? `<span class="after">12月16號起 HK$${cur.price_regular}</span>` : '') + (cur.promo ? `<div class="pd-promo">${cur.promo.label}${cur.price_early && EARLY ? '（早鳥優惠價至 12月15號）' : ''}</div>` : '');
-  $('#pdPrice').className = cur.price_hkd != null ? 'price' : 'price tbd';
+  renderPdPrice();
   $('#pdDesc').textContent = cur.description;
   let pn = $('#pdNote'); if (!pn) { pn = document.createElement('div'); pn.id = 'pdNote'; pn.className = 'pd-note'; $('#pdDesc').before(pn); }
   pn.innerHTML = cur.pd_note || ''; pn.hidden = !cur.pd_note;
@@ -725,6 +847,11 @@ function openProduct(id) {
   if (cur.sizes.length === 1) { const only = $('#pdSizes input'); if (only) only.checked = true; }
   $('#qVal').textContent = qty; $('#pdHint').textContent = '';
   $('#pdDlg').showModal();
+}
+function renderPdPrice() {
+  if (!cur) return;
+  $('#pdPrice').innerHTML = (cur.price_early && EARLY ? '<span class="eb">早鳥優惠價</span>' : '') + priceText(cur) + `<small>／${cur.unit || '件'}</small>` + (cur.price_early && EARLY ? `<span class="after">${afterText()} HK$${cur.price_regular}</span>` : '') + (cur.promo ? `<div class="pd-promo">${cur.promo.label}${cur.price_early && EARLY ? `（早鳥優惠價至 ${earlyEndShort()}）` : ''}</div>` : '');
+  $('#pdPrice').className = cur.price_hkd != null ? 'price' : 'price tbd';
 }
 function renderMore(p) {
   const box = $('#pdMore'); box.innerHTML = '';
@@ -758,6 +885,7 @@ function setView(i) {
 $('#qMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); $('#qVal').textContent = qty; });
 $('#qPlus').addEventListener('click', () => { qty = Math.min(20, qty + 1); $('#qVal').textContent = qty; });
 $('#addBtn').addEventListener('click', () => {
+  if (cur && cur.hidden) { $('#pdHint').textContent = '此商品已下架。'; return; }
   const s = $('#pdSizes input:checked');
   if (!s) { $('#pdHint').textContent = '請先選擇' + (cur.variant_label || '尺碼') + '。'; $('#pdSizes input')?.focus(); return; }
   const ex = cart.find(c => c.id === cur.id && c.size === s.value);
@@ -766,9 +894,8 @@ $('#addBtn').addEventListener('click', () => {
   $('#pdHint').textContent = `已加入購物車：${cur.name_zh}（${s.value}）× ${qty}`;
 });
 
-const BUNDLES = [{"id": "set3", "label": "冬季三件套", "items": ["winter-ls-top", "winter-jacket", "jogger-pants"], "price_hkd": 420, "price_early": 420, "price_regular": 480}, {"id": "set2", "label": "外套＋訓練長褲", "items": ["winter-jacket", "jogger-pants"], "price_hkd": 320, "price_early": 320, "price_regular": 370}, {"id": "set_tp", "label": "長袖＋訓練長褲", "items": ["winter-ls-top", "jogger-pants"], "price_hkd": 260, "price_early": 260, "price_regular": 300}];
-BUNDLES.forEach(b => { b.price_hkd = EARLY ? b.price_early : b.price_regular; });
 const bp = id => BUNDLES.find(b => b.id === id);
+function renderBundles() {
 PRODUCTS.filter(p => p.price_early && p.category === 'winter-kit').forEach(p => {
   p.promo.label = p.id === 'winter-ls-top' ? `三件套 HK$${bp('set3').price_hkd}・長袖＋訓練長褲 HK$${bp('set_tp').price_hkd}`
     : p.id === 'winter-jacket' ? `三件套 HK$${bp('set3').price_hkd}・外套＋訓練長褲 HK$${bp('set2').price_hkd}`
@@ -777,57 +904,29 @@ document.querySelectorAll('[data-bundle]').forEach(card => {
   const b = bp(card.dataset.bundle);
   const singles = b.items.reduce((a, id) => a + PRODUCTS.find(p => p.id === id).price_hkd, 0);
   card.querySelector('.now').textContent = 'HK$' + b.price_hkd;
-  card.querySelector('.was').textContent = EARLY ? '12月16號起 HK$' + b.price_regular : '單件合計 HK$' + singles;
+  card.querySelector('.was').textContent = EARLY ? afterText() + ' HK$' + b.price_regular : '單件合計 HK$' + singles;
   card.querySelector('.save').textContent = EARLY ? '早鳥優惠價節省 $' + (b.price_regular - b.price_early) : '節省 $' + (singles - b.price_hkd);
 });
-$('#gridKit').innerHTML = ''; PRODUCTS.filter(p => p.category === 'winter-kit').forEach(p => $('#gridKit').appendChild(tile(p)));
 document.querySelectorAll('[data-bprice]').forEach(e => { e.textContent = 'HK$' + bp(e.dataset.bprice).price_hkd; });
-const SOCK_PACKS = [[3, 99], [1, 39]];
-function sockPrice(n) {
-  // cheapest mix of 4-pair, 3-pair and single prices
-  const best = [{ total: 0, p4: 0, p3: 0, p1: 0 }];
-  for (let i = 1; i <= n; i++) {
-    let b = null;
-    SOCK_PACKS.forEach(([q, pr]) => {
-      if (q > i) return;
-      const prev = best[i - q], tot = prev.total + pr;
-      if (!b || tot < b.total) b = { total: tot, p4: prev.p4 + (q === 4), p3: prev.p3 + (q === 3), p1: prev.p1 + (q === 1) };
-    });
-    best.push(b);
-  }
-  return best[n];
 }
-function totals() {
-  const count = {}; let sockQty = 0, hoodieQty = 0, bagQty = 0, kitSingles = 0;
-  cart.forEach(c => { const p = PRODUCTS.find(x => x.id === c.id); if (!p) return;
-    if (p.category === 'socks') sockQty += c.qty; else if (p.category === 'hoodie') hoodieQty += c.qty; else if (p.id === 'gear-canvasbag') bagQty += c.qty; else count[p.id] = (count[p.id] || 0) + c.qty; });
-  const sets = [];
-  const unit = id => PRODUCTS.find(x => x.id === id).price_hkd;
-  const T = 'winter-ls-top', J = 'winter-jacket', Pn = 'jogger-pants';
-  const t0 = count[T] || 0, j0 = count[J] || 0, p0 = count[Pn] || 0;
-  const B3 = BUNDLES.find(b => b.id === 'set3'), B2 = BUNDLES.find(b => b.id === 'set2'), Bt = BUNDLES.find(b => b.id === 'set_tp');
-  let best = null;
-  for (let a = 0; a <= Math.min(t0, j0, p0); a++)
-    for (let b = 0; b <= Math.min(j0 - a, p0 - a); b++)
-      for (let c = 0; c <= Math.min(t0 - a, p0 - a - b); c++) {
-        const cost = a * B3.price_hkd + b * B2.price_hkd + c * Bt.price_hkd + (t0 - a - c) * unit(T) + (j0 - a - b) * unit(J) + (p0 - a - b - c) * unit(Pn);
-        if (!best || cost < best.cost) best = { cost, a, b, c };
-      }
-  if (best) [[B3, best.a], [B2, best.b], [Bt, best.c]].forEach(([B, n]) => {
-    if (n > 0) { sets.push({ label: B.label, n, price: B.price_hkd }); B.items.forEach(id => { count[id] -= n; }); }
-  });
-  const singles = [];
-  Object.entries(count).forEach(([id, n]) => { if (n > 0) { const p = PRODUCTS.find(x => x.id === id); singles.push({ label: p.name_zh, n, price: p.price_hkd }); } });
-  const kitQty = cart.reduce((a, c) => { const p = PRODUCTS.find(x => x.id === c.id); return a + (p && p.category === 'winter-kit' ? c.qty : 0); }, 0);
-  const kitTotal = sets.reduce((a, s) => a + s.n * s.price, 0) + singles.reduce((a, s) => a + s.n * s.price, 0);
-  const sp = sockPrice(sockQty);
-  const bundles = sp.p4 + sp.p3, sockTotal = sp.total;
-  const hp = PRODUCTS.find(x => x.category === 'hoodie');
-  const hoodieEach = hoodieQty >= hp.promo.min ? hp.promo.each : hp.price_hkd, hoodieTotal = hoodieQty * hoodieEach;
-  const bagP = PRODUCTS.find(x => x.id === 'gear-canvasbag'), bag3P = 50;
-  const bag3 = Math.floor(bagQty / 3), bagTotal = bag3 * bag3P + (bagQty % 3) * bagP.price_hkd;
-  return { sockQty, kitQty, bundles, sockTotal, sockPacks: sp, sets, singles, kitTotal, hoodieQty, hoodieEach, hoodieTotal, bagQty, bag3, bagTotal, grand: kitTotal + sockTotal + hoodieTotal + bagTotal };
-}
+/* 全部價目相關畫面（價目更新後重新繪製） */
+function renderPricing() { renderBundles(); renderGrids(); renderStrip(); if ($('#pdDlg').open) renderPdPrice(); }
+renderPricing();
+/* 讀取 #11 app_shop（教練 App「家長端 → 網店商品」）；與網店收單後端同一來源、同一規則 */
+(function () {
+  try {
+    fetch(SHOP_CMS_URL + '&_=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(home => {
+      if (!home || !home.settings || typeof home.settings.length !== 'number') return;
+      const row = home.settings.filter(r => r && r.key === 'app_shop'), slim = { settings: row };
+      try { localStorage.setItem(SHOP_CMS_CACHE, JSON.stringify({ t: Date.now(), home: slim })); } catch (e) {}
+      const ov = shopCmsParse_(slim);
+      if (JSON.stringify(ov) === JSON.stringify(SHOP_OV)) return;
+      shopApplyPricing(ov, Date.now()); renderPricing();
+      const before = cart.length; cart = cart.filter(c => PRODUCTS.some(p => p.id === c.id && !p.hidden)); if (cart.length !== before) saveCart(); else updateCart();
+      if ($('#pdDlg').open && cur && cur.hidden) $('#pdDlg').close();
+    }).catch(() => {});
+  } catch (e) {}
+})();
 function totalRows(t) {
   const rows = [];
   t.sets.forEach(s => rows.push(`<div><span>${s.label} × ${s.n}</span><span>HK$${s.n * s.price}</span></div>`));
@@ -1065,15 +1164,18 @@ document.querySelectorAll('dialog').forEach(d => {
 <script>
 (function () {
   const WA_URL = 'https://wa.me/85263317403';
-  const early = typeof EARLY !== 'undefined' ? EARLY : Date.now() <= new Date('2026-12-15T23:59:59+08:00').getTime();
+  const isEarly = () => (typeof EARLY !== 'undefined' ? EARLY : Date.now() <= new Date('2026-12-15T23:59:59+08:00').getTime());   // 隨 #11 早鳥截止日即時更新
   const sizes = k => ({ label: '查看尺碼表', fn: () => { close(); if (typeof openSizes === 'function') openSizes(k); } });
   const go = id => ({ label: '前往選購', fn: () => { close(); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); } });
   const FAQ = [
     { q: '長袖訓練服如何選擇尺碼？', k: ['長袖', '短袖', '上衣', 'top', '訓練服'], a: '長袖訓練服的尺碼與新款短袖訓練服相同，只是袖長不同。可直接參照小朋友現時穿着的新款短袖訓練服尺碼選擇。', act: [sizes('tops')] },
     { q: '外套及訓練長褲如何選擇尺碼？', k: ['外套', '長褲', '褲', 'jacket', 'pants'], a: '外套及訓練長褲的尺碼表與長袖不同，同一尺碼的參考身高未必一致，請按小朋友身高逐件對照尺碼表選擇。', act: [sizes('jacket'), sizes('pants')] },
     { q: '如何選擇尺碼？', k: ['尺碼', '碼', 'size', '大細', '揀碼', '身高', '選擇'], a: '衣服採用國際尺碼，尺寸為平鋪量度。長袖訓練服尺碼與新款短袖訓練服相同（袖長不同）；外套、訓練長褲及衛衣請參閱尺碼指南按身高選擇。如介乎兩個尺碼之間，歡迎 WhatsApp 查詢。', act: [sizes('tops')], wa: true },
-    { q: '早鳥優惠何時截止？', k: ['早鳥', '優惠', '截止', '幾時完', 'deadline', '原價'], a: early ? '冬季訓練系列早鳥優惠價至 12月15號（星期二）晚上 11:59，12月16號起恢復原價。\n長袖 $120（原價 $140）・外套 $199（原價 $230）・訓練長褲 $180（原價 $200）・三件套 $420（原價 $480）' : '冬季訓練系列早鳥優惠已經結束，現以原價發售：長袖 $140・外套 $230・訓練長褲 $200・三件套 $480。', act: [go('kit')] },
-    { q: '套裝價如何計算？', k: ['套裝', '三件', '兩件', '二件', '組合', 'bundle'], a: (early ? '早鳥優惠價：' : '') + '冬季三件套 $' + (early ? 420 : 480) + '・外套＋訓練長褲 $' + (early ? 320 : 370) + '・長袖＋訓練長褲 $' + (early ? 260 : 300) + '。\n毋須另選套裝，將單品加入購物車，系統會自動以最優惠的套裝價計算。', act: [go('sets')] },
+    { q: '早鳥優惠何時截止？', k: ['早鳥', '優惠', '截止', '幾時完', 'deadline', '原價'], get a() { const e = isEarly(), P = id => PRODUCTS.find(x => x.id === id) || {}, B = id => BUNDLES.find(x => x.id === id) || {}, t = P('winter-ls-top'), j = P('winter-jacket'), n = P('jogger-pants'), b3 = B('set3');
+      return e ? `冬季訓練系列早鳥優惠價至 ${earlyEndText()}，${afterText()}恢復原價。\n長袖 $${t.price_early}（原價 $${t.price_regular}）・外套 $${j.price_early}（原價 $${j.price_regular}）・訓練長褲 $${n.price_early}（原價 $${n.price_regular}）・三件套 $${b3.price_early}（原價 $${b3.price_regular}）`
+        : `冬季訓練系列早鳥優惠已經結束，現以原價發售：長袖 $${t.price_regular}・外套 $${j.price_regular}・訓練長褲 $${n.price_regular}・三件套 $${b3.price_regular}。`; }, act: [go('kit')] },
+    { q: '套裝價如何計算？', k: ['套裝', '三件', '兩件', '二件', '組合', 'bundle'], get a() { const e = isEarly(), B = id => BUNDLES.find(x => x.id === id) || {}, v = id => (e ? B(id).price_early : B(id).price_regular);
+      return (e ? '早鳥優惠價：' : '') + '冬季三件套 $' + v('set3') + '・外套＋訓練長褲 $' + v('set2') + '・長袖＋訓練長褲 $' + v('set_tp') + '。\n毋須另選套裝，將單品加入購物車，系統會自動以最優惠的套裝價計算。'; }, act: [go('sets')] },
     { q: '有哪些付款方式？', k: ['付款', '俾錢', '畀錢', 'fps', '轉數', '現金', '入數', 'pay'], a: '可選擇 FPS 轉數（提交訂單時上載轉賬截圖），或於課堂交收時以現金付款。' },
     { q: '訂購後如何確認訂單？', k: ['確認', '電郵', 'email', '收到', '訂單', '編號', '核實', '確認訂單'], a: '提交訂單後會即時顯示訂單編號，請截圖保存。我們核實付款（FPS）或確認訂單（現金）後，將以電郵通知訂單確認。' },
     { q: '如何交收？需要運費嗎？', k: ['交收', '收貨', '送貨', '運費', '幾時到', '到貨', '取貨', '交貨', '如何交收'], a: '貨品到貨後，教練將於課堂上直接交予學生，毋須另付運費。到貨時我們會另行通知。' },
@@ -1148,6 +1250,7 @@ c.addEventListener('click',function(){var t=document.getElementById('sets')||doc
   var SOLD = {};
   function isSold(id, s) { return !!SOLD[id + '|' + s]; }
   function allSold(p) { return p.sizes.every(function (s) { return isSold(p.id, s); }); }
+  window.shopMarkSold = function () { markTiles(); markSizes(); };   // 價目更新重新繪製商品後再標示售罄
   function markTiles() {
     document.querySelectorAll('.tile').forEach(function (b) {
       var name = (b.querySelector('.tile-name') || {}).textContent;
