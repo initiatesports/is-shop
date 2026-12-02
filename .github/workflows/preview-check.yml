@@ -21,3 +21,5 @@ jobs:
         run: node tools/build-shop-preview.mjs --check
       - name: 預覽版守衛（noindex、訂單攔截、延遲載入、隱藏網址、淺色、書面語）
         run: node tools/check-shop-preview.mjs
+      - name: 網店價錢一致性（網頁與收單後端 SHOP-CMS-CORE 逐字相同、金額一致）
+        run: node tools/check-shop-pricing.mjs
