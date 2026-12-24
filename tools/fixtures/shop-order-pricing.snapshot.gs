@@ -1,9 +1,12 @@
 /* 網店收單後端現行計價（2026-11-25 由 Apps Script 編輯器第 9 版複製；只含計價部分）。
-   2026-12-02：第 10 版＝第 9 版＋shop-backend-patch.gs＋早鳥截止日延至 2026-12-15（老闆指示），此處同步。 */
+   2026-12-02：第 10 版＝第 9 版＋shop-backend-patch.gs＋早鳥截止日延至 2026-12-15（老闆指示），此處同步。
+   2026-12-24：第 12 版＝SHOP_CATALOG 加入短袖訓練服 'team-ss-top'（$100，7XS–XS，單件計價；老闆 24/12「我們還沒把短袖訓練服放進官網」）＋'team-shorts'（$100）＋隊制全套 SHOP_TEAM_SET $180（老闆 24/12 揀 A「A 全部歸網店」），此處同步。 */
 var SHOP_EARLY_END = new Date('2026-12-15T23:59:59+08:00');
 var KIDS_ADULT = ['7XS','6XS','5XS','4XS','3XS','2XS','XS','S','M','L'];
 var SOCK_SIZES = ['兒童均碼','成人均碼'];
 var SHOP_CATALOG = {
+  'team-ss-top':   { name: '短袖訓練服', early: 100, regular: 100, sizes: ['7XS','6XS','5XS','4XS','3XS','2XS','XS'] },
+  'team-shorts':   { name: '隊制訓練短褲', early: 100, regular: 100, sizes: ['7XS','6XS','5XS','4XS','3XS','2XS','XS'] },
   'winter-ls-top': { name: '冬季長袖訓練服', early: 120, regular: 140, sizes: KIDS_ADULT },
   'winter-jacket': { name: '冬季立領外套', early: 199, regular: 230, sizes: KIDS_ADULT },
   'jogger-pants':  { name: '黑色訓練長褲', early: 180, regular: 200, sizes: KIDS_ADULT },
@@ -22,7 +25,7 @@ var SHOP_CATALOG = {
   'gear-pickleset': { name: '匹克球拍套裝', early: 120, regular: 120, sizes: ['標準'] }
 };
 var SHOP_BUNDLES = { set3: { early: 420, regular: 480 }, set2: { early: 320, regular: 370 }, setTp: { early: 260, regular: 300 } };
-var SHOP_HOODIE_MULTI = 179, SHOP_SOCK_3 = 99;
+var SHOP_HOODIE_MULTI = 179, SHOP_SOCK_3 = 99, SHOP_TEAM_SET = 180;
 function shopPrice_(items, now) {
   var early = now.getTime() <= SHOP_EARLY_END.getTime();
   var P = function (sku) { var c = SHOP_CATALOG[sku]; return early ? c.early : c.regular; };
@@ -53,5 +56,8 @@ function shopPrice_(items, now) {
   if (best && best.b) parts.push('外套＋訓練長褲×' + best.b);
   if (best && best.c) parts.push('長袖＋訓練長褲×' + best.c);
   var bags = Math.floor(n.bag / 3) * 50 + (n.bag % 3) * P('gear-canvasbag');
-  return { amount: kit + hoodie + socks + bags + n.gear, early: early, bundles: parts.join('、') };
+  var tTop = 0, tSh = 0; items.forEach(function (it) { if (it.sku === 'team-ss-top') tTop += it.qty; else if (it.sku === 'team-shorts') tSh += it.qty; });
+  var tPair = Math.min(tTop, tSh), tSave = tPair > 0 ? P('team-ss-top') + P('team-shorts') - SHOP_TEAM_SET : 0, teamDisc = tSave > 0 ? tPair * tSave : 0;
+  if (teamDisc) parts.push('隊制全套×' + tPair);
+  return { amount: kit + hoodie + socks + bags + n.gear - teamDisc, early: early, bundles: parts.join('、') };
 }
