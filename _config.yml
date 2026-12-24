@@ -1,0 +1,15 @@
+# 🔒 2026-12-24 資料安全檢查（老闆：「全部照建議 A」）：網店網站只放公開頁面。
+# 內部檔案（工具、後台程式補丁 .gs、說明 .md）留喺 repo，但唔再喺網站公開。冇刪任何檔案。
+exclude:
+  - tools
+  - "*.md"
+  - "*.gs"
+  - "*.mjs"
+  - "*.bak"
+  - package.json
+  - package-lock.json
+  - node_modules
+  - _config.yml
+plugins: []
+theme: null
+markdown: kramdown
