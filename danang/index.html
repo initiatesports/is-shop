@@ -41,7 +41,7 @@ h2,.tk .tt b,.pass .fl b,.tot b,.clk b,.sos b,#days b,.calc #cr{font-variant-num
 .cover .bgl{position:absolute;inset:0;width:100%;height:100%;animation:drift 24s ease-in-out infinite alternate;transform-origin:70% 30%}@keyframes drift{to{transform:scale(1.04)}}.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(6,20,20,.82));pointer-events:none}.cover .w{z-index:1}.cover svg.art{position:absolute;left:0;right:0;top:0;width:100%;height:62%;fill:#0a2e2c;fill-opacity:.0;stroke:#fff;stroke-opacity:.38;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .cover .w{position:relative;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:28px;min-height:320px;display:flex;flex-direction:column}
 .ct{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.14em;font-weight:500}.ct .b{color:#d9c08c}.ct .r{text-align:right;color:#ffffffcc;letter-spacing:.04em;font-size:13px}
-.cover.short .w{min-height:200px;padding-bottom:20px}.cover.short .co{display:none}.cover h2,.cover p.s{text-wrap:balance}.cover h2{margin-top:auto;font-size:clamp(32px,9vw,40px);text-shadow:0 2px 18px rgba(0,0,0,.25)}.cover p.s{color:#ffffffbf;margin-top:6px}.co{margin-top:14px;font-size:11px;letter-spacing:.16em;color:#d9c08ccc}
+.cover.short .w{min-height:200px;padding-bottom:20px}.cover.short .co{display:none}.cover h2,.cover p.s{text-wrap:balance}.cover h2{word-break:keep-all;margin-top:auto;font-size:clamp(32px,9vw,40px);text-shadow:0 2px 18px rgba(0,0,0,.25)}.cover p.s{color:#ffffffbf;margin-top:6px}.co{margin-top:14px;font-size:11px;letter-spacing:.16em;color:#d9c08ccc}
 .tabs-d{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 #days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin:auto;padding:0 12px}#days button{min-height:58px;line-height:1.15;color:var(--mute);border-bottom:2px solid transparent;font-size:12px;letter-spacing:.06em}#days b{display:block;font:600 20px/1.2 var(--serif);letter-spacing:0}#days [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ac)}
 </style>
@@ -61,7 +61,7 @@ li.done .st h3{color:var(--mute);text-decoration:line-through;text-decoration-co
 .rt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}.rt b{display:block;font-weight:600}.rt input{appearance:none;width:48px;height:28px;min-height:0;border-radius:14px;background:var(--line);border:0;padding:0;position:relative;flex:none;transition:background .2s}.rt input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}.rt input:checked{background:var(--ac)}.rt input:checked::after{transform:translateX(20px)}
 #addb{margin:8px 0 0 56px;color:var(--ac);font-weight:600;display:flex;align-items:center;gap:6px}
 </style>
-<div class="w"><label class="rt"><span><b>下雨方案</b><span class="m" id="rtd"></span></span><input type="checkbox" id="rtg" role="switch"></label><div id="pre"></div><div id="nx"></div><ol id="tl"></ol><button id="addb"><svg class="ic"><use href="#i-plus"/></svg>加一站</button></div>
+<div class="w"><div id="pre"></div><div id="nx"></div><label class="rt"><span><b>下雨方案</b><span class="m" id="rtd"></span></span><input type="checkbox" id="rtg" role="switch"></label><ol id="tl"></ol><button id="addb"><svg class="ic"><use href="#i-plus"/></svg>加一站</button></div>
 </section>
 
 <style>
@@ -71,7 +71,7 @@ li.done .st h3{color:var(--mute);text-decoration:line-through;text-decoration-co
 .pass .perf{border-top:1px dashed var(--line);margin:12px -20px 0;padding:12px 20px 0;display:grid;gap:10px}.pass h3{font:600 20px/1.35 var(--serif);margin-top:8px}.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px}.kv span:first-child{color:var(--mute)}
 .pass label.f input,#p-money label.f input{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 0;min-height:40px}.pass label.f input:focus,#p-money label.f input:focus{border-bottom-color:var(--ac)}
 </style>
-<section id="p-wallet" hidden><div class="w"><div class="band"><span class="lb">票夾</span><h2>旅程文件</h2><p class="m">到櫃檯或餐廳時直接打開給職員看。時間全部是當地時間，香港比越南快一小時。</p></div><div id="wl"></div>
+<section id="p-wallet" hidden><div class="w"><div class="band"><span class="lb">票夾</span><h2>旅程文件</h2><p class="m">給櫃檯或餐廳職員直接看。時間均為越南時間，比香港慢一小時。</p></div><div id="wl"></div>
 <p class="m" style="margin-top:24px">航班時間來自公開班表，以訂位電郵為準。不要在這裡填護照或信用卡號碼。</p></div></section>
 
 <style>
@@ -184,7 +184,7 @@ const PLAN=[
 ['church','16:15','粉紅教堂','聖誕日有彌撒，人多，在外面拍照即可。','Da Nang Cathedral 156 Tran Phu','Nhà thờ Chính tòa Đà Nẵng, 156 Trần Phú, Hải Châu'],
 ['fit','17:00','回韓市場試身取衣','抬手、坐下各試一次。不合身就改到明早 11:15 再取。',HANQ,HAN],
 ['snack','18:30','回酒店更衣','晚餐較晚，先吃點小食。',HQ,HOTEL,'+842363938688'],
-['lecomptoir','20:30','Le Comptoir 法式晚餐','節日餐單每位 2,090,000、2,690,000 或 3,390,000 盾（約 HK$625、804、1,013），未計配酒。','Le Comptoir 16 Che Lan Vien Da Nang','16 Chế Lan Viên, Đà Nẵng','+84708040560'],
+['lecomptoir','20:30','Le Comptoir 法式晚餐','節日餐單每位 2,090,000、2,690,000 或 3,390,000 盾（約 HK$625、804、1,013），未計配酒。','Le Comptoir 16 Che Lan Vien Da Nang','Le Comptoir, 16 Chế Lan Viên, Đà Nẵng','+84708040560'],
 ['sky','22:30','Sky36 天台夜景（可選）','Novotel 35 樓，看聖誕夜的河景。','Sky36 Novotel Danang 36 Bach Dang','Sky36, Novotel, 36 Bạch Đằng, Hải Châu, Đà Nẵng']]],
 ['咖啡、按摩和河邊晚餐','預報有雨，白天以室內為主。',[
 ['cafe','09:30','Cửa Ngõ Café','酒店同區，有室內座位和蛋咖啡。','Cua Ngo Cafe 02 Tran Bach Dang Da Nang','02 Trần Bạch Đằng, Sơn Trà, Đà Nẵng'],
@@ -199,7 +199,7 @@ const PLAN=[
 ['beach','09:00','美溪沙灘散步','酒店步行約 4 分鐘。浪大時不要下水。','My Khe Beach','Bãi biển Mỹ Khê, Đà Nẵng'],
 ['tohoi','10:30','包車去會安','約 45 分鐘。出發前換好奧黛，帶外套和摺傘。','Hoi An Ancient Town','Phố cổ Hội An'],
 ['l3','11:45','會安午餐：高樓麵','會安特色麵；也可試白玫瑰餃子。','cao lau Hoi An Ancient Town',''],
-['hoian','13:00','古城散步、日本橋','只在官方票亭買聯票：80,000 盾（古城加 3 個景點）或 120,000 盾（古城、日本橋或關公廟、1 間博物館），3 日內有效。','Japanese Covered Bridge Hoi An','Chùa Cầu, Hội An'],
+['hoian','13:00','古城散步、日本橋','只在官方票亭買：80,000 盾（古城＋3 景點）或 120,000 盾（含日本橋或關公廟＋博物館），3 日有效。','Japanese Covered Bridge Hoi An','Chùa Cầu, Hội An'],
 ['lantern','17:30','秋盆河放河燈、坐小船','上船前講好兩人總價，不是每人價。','Hoai River Hoi An','Sông Hoài, Hội An'],
 ['d3','18:30','阮黃夜市吃小食','過安會橋，約 17:00 至 23:00。','Nguyen Hoang Night Market Hoi An','Chợ đêm Nguyễn Hoàng, Hội An'],
 ['back','19:45','坐車回峴港','預先約好回程車，直接去龍橋。','Dragon Bridge Da Nang','Cầu Rồng, Đà Nẵng'],
@@ -217,8 +217,9 @@ const PLAN=[
 ['sontra','09:30','山茶半島靈應寺','觀音像高 67 米，可俯瞰海灣。入寺衣着要端莊。','Linh Ung Pagoda Son Tra','Chùa Linh Ứng, Bãi Bụt, Sơn Trà, Đà Nẵng'],
 ['out5','11:30','退房，寄存行李','12:00 前退房。',HQ,HOTEL,'+842363938688'],
 ['l5','12:30','越式煎餅 Bánh Xèo 76','必比登推介。','Banh Xeo 76 85A Le Van Huu Da Nang','85A Lê Văn Hưu, Ngũ Hành Sơn, Đà Nẵng'],
-['gift','14:00','買手信','咖啡、腰果、椰子脆片。韓市場要講價，GO! 超市明碼實價。',HANQ,HAN],
-['fly','15:45','去機場 T2','報到約 15:30 開始。UO559 18:30 起飛，21:25 到香港。','Da Nang International Airport','Sân bay Quốc tế Đà Nẵng, Ga T2']]]];
+['gift','14:00','買手信','咖啡、腰果、椰子脆片。韓市場講價，GO! 超市明碼實價。先用完越南盾。',HANQ,HAN],
+['bag5','15:15','回酒店取行李','點清行李和手信。留約 200,000 盾在機場買小食，其餘用完。',HQ,HOTEL,'+842363938688'],
+['fly','15:45','去機場 T2','酒店到機場約 15 分鐘。報到 15:30 開始，18:30 起飛。','Da Nang International Airport','Sân bay Quốc tế Đà Nẵng, Ga T2']]]];
 const OK=['lecomptoir','pizza'];
 const RAIN={0:{church:['rchurch','16:15','雨天：Cộng Cà Phê 避雨','不去教堂外拍照，改在河邊咖啡店喝椰子咖啡，等雨停再走。','Cong Caphe Bach Dang Da Nang','Cộng Cà Phê, Bạch Đằng, Hải Châu, Đà Nẵng']},
 1:{shop:['rshop','16:15','雨天：Vincom Plaza 室內買衫','不走 An Thượng 街頭，改去有冷氣的商場。','Vincom Plaza 910A Ngo Quyen Da Nang','Vincom Plaza, 910A Ngô Quyền, Sơn Trà, Đà Nẵng'],river:['rriver','19:15','雨天：直接坐 Grab 去餐廳','天台可能關閉，先在 Indochina Riverside 商場逛逛。','Indochina Riverside 74 Bach Dang Da Nang','Indochina Riverside, 74 Bạch Đằng, Hải Châu, Đà Nẵng']},
@@ -248,7 +249,7 @@ const T=[['奧黛',[['我想訂做一件奧黛','Tôi muốn đặt may một ch
 ['海鮮',[['一公斤多少錢？','Bao nhiêu tiền một ký?'],['請秤給我看','Cân cho tôi xem'],['請清蒸','Hấp giúp tôi'],['請用蒜蓉烤','Nướng tỏi giúp tôi']]],
 ['咖啡和購物',[['一杯蛋咖啡','Cho tôi một cà phê trứng'],['少甜','Ít ngọt thôi'],['可以試穿嗎？','Tôi mặc thử được không?'],['有大一個碼嗎？','Có cỡ lớn hơn không?']]],
 ['交通和求助',[['請到這個地址','Cho tôi đến địa chỉ này'],['請在這裡停','Dừng ở đây'],['洗手間在哪裡？','Nhà vệ sinh ở đâu?'],['你好','Xin chào'],['謝謝','Cảm ơn'],['可以幫我們拍照嗎？','Chụp ảnh giúp chúng tôi được không?'],['請叫救護車','Gọi xe cấp cứu giúp tôi']]]];
-const INFO=[['到埗','在機場買 eSIM 或電話卡，再用銀行提款機取現金（每次收手續費，一次取多一點）。出閘不理會兜客司機，用 Grab。'],['付款','市場、小船和夜市只收現金。10,000 和 100,000、20,000 和 500,000 盾紙幣容易混淆，付款前數清楚零。'],['Grab','只在 app 叫車，上車前核對車牌。下雨選汽車，不要選電單車。'],['小費','不是必須。按摩每人約 50,000 至 100,000 盾給按摩師；Grab 可在 app 內給 5,000 至 10,000 盾；餐廳帳單已加服務費就不用再給；行李員每件約 20,000 盾。'],['小心','小船和人力車報「每人」價，要講好兩人總價；海鮮以每 100 克報價扮便宜；挑擔賣椰子拍照會收錢；不要在商店換錢。'],['奧黛講價','一般 300,000 至 700,000 盾，視乎布料。還價約開價的六至七成，不合心意可以走。確認包褲、裡布和改身，只付訂金。'],['電壓和飲水','220V，插頭多為兩腳圓插或扁插。不要喝水龍頭的水。'],['網絡','app 要上網和登入才打開到。出發前在兩部手機各打開一次，並把重要資料截圖。']];
+const INFO=[['到埗','在機場買 eSIM 或電話卡，再用銀行提款機取現金（每次收手續費，一次取多一點）。出閘不理會兜客司機，用 Grab。'],['付款','市場、小船和夜市只收現金。10,000 和 100,000、20,000 和 500,000 盾紙幣容易混淆，付款前數清楚零。'],['Grab','只在 app 叫車，上車前核對車牌。下雨選汽車，不要選電單車。'],['小費','不是必須。按摩每人約 50,000 至 100,000 盾給按摩師；Grab 可在 app 內給 5,000 至 10,000 盾；餐廳帳單已加服務費就不用再給；行李員每件約 20,000 盾。'],['小心','小船和人力車報「每人」價，要講好兩人總價；海鮮以每 100 克報價扮便宜；挑擔賣椰子拍照會收錢；不要在商店換錢。'],['奧黛講價','一般 300,000 至 700,000 盾，視乎布料。還價約開價的六至七成，不合心意可以走。確認包褲、裡布和改身，只付訂金。'],['電壓和飲水','220V，插頭多為兩腳圓插或扁插。不要喝水龍頭的水。'],['網絡','加入主畫面並打開過一次後，沒網絡也能打開，資料留在手機。保險起見，請先截圖酒店地址和訂位。']];
 
 const WG={'有雨':'<path d="M7 15a4 4 0 0 1 .5-8A5.500 5.500 0 0 1 18 8.500 3.500 3.500 0 0 1 17 15z"/><path d="M9 18l-1 2.500M13 18l-1 2.500M17 18l-1 2.500"/>','陰天':'<path d="M7 18a4 4 0 0 1 .5-8A5.500 5.500 0 0 1 18 11.500 3.500 3.500 0 0 1 17 18z"/>','大致天晴':'<circle cx="9" cy="8" r="3.500"/><path d="M9 2.500v1M3.500 8h1M5 4l.8.8M13 4l-.8.8"/><path d="M9 20a3.500 3.500 0 0 1 .5-7 4.500 4.500 0 0 1 8.500 1.500 3 3 0 0 1-.5 5.500z"/>','天晴':'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>'};
 const ico=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -271,10 +272,11 @@ const L=stops(day),now=hm(),isToday=td===day;let cur=null,nx=null;
 if(isToday){const open=L.filter(x=>!tick('s_'+x[0]));nx=open.find(x=>x[1]>now)||null;const past=open.filter(x=>x[1]<=now);cur=past.length?past[past.length-1]:null}
 const mins=t=>{const[h,m]=t.split(':').map(Number),n=vnNow();return h*60+m-(n.getHours()*60+n.getMinutes())},dur=d=>d<1?'即將開始':d>180?'':(d>=60?Math.floor(d/60)+' 小時'+(d%60?' '+d%60+' 分鐘':''):d+' 分鐘')+'後';
 const btns=x=>`${ext(map(x[4]),ico('pin')+'地圖','pri')}${x[5]?`<button class="pri" data-drv="${esc(x[0])}">${ico('car')}給司機看</button>`:`<button class="pri" data-s="${esc(x[0])}">詳情</button>`}`;
-let nh='';if(cur)nh+=`<div class="next"><span class="lb">進行中 · ${esc(cur[1])}</span><h3>${esc(cur[2])}</h3><p class="m">${esc(cur[3])}</p><div class="act">${btns(cur)}</div><button class="pri alt" style="margin-top:10px;background:var(--acs);color:var(--ac)" data-done="${esc(cur[0])}">${ico('check')}完成${nx?'，下一站：'+esc(nx[2]):''}</button></div>`;
+let nh='';if(cur)nh+=`<div class="next"><span class="lb">進行中 · ${esc(cur[1])}</span><h3>${esc(cur[2])}</h3><p class="m">${esc(cur[3])}</p><div class="act">${btns(cur)}</div><button class="pri alt" style="margin-top:10px;background:var(--acs);color:var(--ac)" data-done="${esc(cur[0])}">${ico('check')}完成這站</button></div>`;
 if(nx)nh+=`<div class="next" ${cur?'style="margin-top:12px;padding:16px 20px"':''}><span class="lb">下一站 · ${dur(Math.max(0,mins(nx[1])))||esc(nx[1])+' 開始'}</span><h3 ${cur?'style="font-size:19px"':''}>${esc(nx[1])}　${esc(nx[2])}</h3>${cur?'':`<p class="m">${esc(nx[3])}</p><div class="act">${btns(nx)}</div>`}</div>`;
-if(day===0&&(td<0||hm()<'13:00'))nh+=`<div class="arr"><span class="lb">到埗流程 · 峴港機場 T2</span><ol><li>入境：出示護照和電子簽證</li><li>領行李後，在到達大堂買 eSIM 或電話卡</li><li>用銀行提款機取少量越南盾</li><li>開 Grab 叫車，只上 app 顯示車牌的車</li><li>給司機看酒店地址，車程約 15 分鐘</li></ol><button class="pri alt" data-drv="bag">${ico('car')}酒店地址給司機看</button></div>`;
-if(isToday)nh+=`<button class="sec" data-drv="bag" style="margin-top:8px">${ico('car')}回酒店：給司機看地址</button>`;
+if(day===0&&td<0)nh+=`<div class="arr"><span class="lb">到埗流程 · 峴港機場 T2</span><ol><li>入境：出示護照和電子簽證</li><li>領行李後，在到達大堂買 eSIM 或電話卡</li><li>用銀行提款機取少量越南盾</li><li>開 Grab 叫車，只上 app 顯示車牌的車</li><li>給司機看酒店地址，車程約 15 分鐘</li></ol><button class="pri alt" data-drv="bag">${ico('car')}酒店地址給司機看</button></div>`;
+if(isToday&&day===4&&now>='15:15')nh+=`<div class="next" style="margin-top:12px"><span class="lb">UO559 · 18:30 起飛</span><h3>報到 15:30 開始 · 峴港 T2</h3><div class="act"><button class="pri" data-fp="CONFIRMATION · 確認編號|rb1|UO559 · 18:30">全螢幕出示編號</button></div></div>`;
+else if(isToday&&cur?.[0]!=='arr')nh+=`<button class="sec" data-drv="bag" style="margin-top:8px">${ico('car')}回酒店：給司機看地址</button>`;
 $('nx').innerHTML=nh;
 $('tl').innerHTML=L.map(s=>{const c=tick('s_'+s[0]),b=OK.includes(s[0]),cls=(c?'done ':'')+(cur&&cur[0]===s[0]?'now ':'')+(isToday&&s[1]<now&&!(cur&&cur[0]===s[0])?'past':'');
 if(b){const ref=tv(s[0]==='pizza'?'rb3':'rb2','');return`<li class="${cls} tkr"><time></time><button class="tk" data-s="${esc(s[0])}"><div class="tt"><b>${esc(s[1])}</b><span class="adm">ADMIT TWO · 已訂位</span></div><h3>${esc(s[2])}</h3><p>${esc(ref?'確認編號 '+ref:(s[0]==='pizza'?'Indochina Riverside · 74 Bạch Đằng':s[5]))}</p></button></li>`}
@@ -284,20 +286,20 @@ function openStop(id){const f=findStop(id);if(!f)return;const[s]=f,c=tick('s_'+s
 $('sstb').innerHTML=`${ext(map(s[4]),ico('pin')+'開 Google 地圖','pri')}${s[5]?`<button class="pri alt" data-drv="${esc(s[0])}">${ico('car')}給司機看</button>`:''}${s[6]?`<a class="pri alt" href="tel:${esc(s[6])}">${ico('phone')}致電 ${esc(s[6])}</a>`:''}<button class="pri alt" data-done="${esc(s[0])}">${ico('check')}${c?'取消完成':'標記完成'}</button>${s[7]?`<button class="del" data-x="${esc(s[7])}">刪除這一站</button>`:''}`;$('sst').showModal()}
 let wl=null;function driver(id){const f=findStop(id);if(!f)return;const[s]=f,ad=s[5]||s[4],vn=(s[2].match(/[A-Za-zÀ-ỹ0-9'&.\- ]{3,}$/)||[''])[0].trim();$('drv1').textContent=(vn&&!ad.includes(vn)?vn+'\n':'')+ad;$('drv1').style.fontSize='';$('drv1').style.color='';$('drv2').textContent=s[2];try{navigator.wakeLock?.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}$('drs').textContent='XIN CHÀO · CHO TÔI ĐẾN ĐÂY';$('drv3').hidden=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('drv').showModal()}
 
-function drawWallet(){const T2=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`,inp=(id,l)=>`<label class="f">${l}<input id="${id}" data-k="${id}" maxlength="40"></label>`;
+function drawWallet(){const T2=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`,inp=(id,l,ph='')=>`<label class="f">${l}<input id="${id}" data-k="${id}" maxlength="40" placeholder="${ph}"></label>`;
 $('wl').innerHTML=`
 <div class="pass"><div class="tt"><span class="lb">去程 · 12 月 25 日（五）</span><span class="adm">UO556</span></div><div class="fl"><span><b>10:45</b><span class="m">香港 T2</span></span><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h16M14 6l6 6-6 6"/></svg><span><b>11:40</b><span class="m">峴港 T2</span></span></div>
 <div class="tt" style="margin-top:8px;padding-top:12px;border-top:1px solid var(--line)"><span class="lb">回程 · 12 月 29 日（二）</span><span class="adm">UO559</span></div><div class="fl"><span><b>18:30</b><span class="m">峴港 T2</span></span><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h16M14 6l6 6-6 6"/></svg><span><b>21:25</b><span class="m">香港 T1</span></span></div>
-<div class="perf">${T2('回程報到','約 15:30 開始')}${inp('rb1','訂位編號')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb1|UO556 / UO559">全螢幕出示編號</button></div></div>
+<div class="perf">${T2('回程報到','約 15:30 開始')}${inp('rb1','訂位編號','例如 ABC123')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb1|UO556 / UO559">全螢幕出示編號</button></div></div>
 <div class="pass"><div class="tt"><span class="lb">酒店 · 25 至 29 日 · 4 晚</span><span class="adm">ADMIT TWO</span></div><h3>蓓蕾酒店 Hotel Le Bouton</h3><p class="m">12 Trần Đình Đàn, An Hải, Đà Nẵng</p>
-<div class="perf">${T2('入住','14:00')}${T2('退房','12:00 前')}${T2('設施','室內泳池（住客免費）')}${inp('rb4','確認編號')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb4|Hotel Le Bouton · 2 位">全螢幕出示編號</button><div class="g2"><button class="pri" data-drv="bag">${ico('car')}給司機看</button><a class="pri alt" href="tel:+842363938688">${ico('phone')}致電酒店</a></div><p class="m">+84 236 3938 688</p></div></div>
+<div class="perf">${T2('入住','14:00')}${T2('退房','12:00 前')}${T2('設施','室內泳池（住客免費）')}${inp('rb4','確認編號','例如 ABC123')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb4|Hotel Le Bouton · 2 位">全螢幕出示編號</button><div class="g2"><button class="pri" data-drv="bag">${ico('car')}給司機看</button><a class="pri alt" href="tel:+842363938688">${ico('phone')}致電酒店</a></div><p class="m">+84 236 3938 688</p></div></div>
 <div class="pass"><div class="tt"><span class="lb">晚餐 · 12 月 25 日（五）20:30</span><span class="adm">ADMIT TWO</span></div><h3>Le Comptoir</h3><p class="m">16 Chế Lan Viên, Đà Nẵng</p>
-<div class="perf">${T2('節日餐單','2,090,000 至 3,390,000 盾／位')}${inp('rb2','訂位名字或編號')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb2|Le Comptoir · 20:30 · 2 位">全螢幕出示編號</button><div class="g2"><button class="pri" data-drv="lecomptoir">${ico('car')}給司機看</button><a class="pri alt" href="tel:+84708040560">${ico('phone')}致電</a></div><p class="m">+84 708 040 560</p></div></div>
+<div class="perf">${T2('節日餐單','2,090,000 至 3,390,000 盾／位')}${inp('rb2','訂位名字或編號','例如 陳先生')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb2|Le Comptoir · 20:30 · 2 位">全螢幕出示編號</button><div class="g2"><button class="pri" data-drv="lecomptoir">${ico('car')}給司機看</button><a class="pri alt" href="tel:+84708040560">${ico('phone')}致電</a></div><p class="m">+84 708 040 560</p></div></div>
 <div class="pass"><div class="tt"><span class="lb">晚餐 · 12 月 26 日（六）20:30</span><span class="adm">ADMIT TWO</span></div><h3>Pizza 4P's Indochina</h3><p class="m">Indochina Riverside, 74 Bạch Đằng, Đà Nẵng</p>
-<div class="perf">${T2('座位','可要求河景')}${inp('rb3','訂位編號')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb3|Pizza 4P\'s · 20:30 · 2 位">全螢幕出示編號</button><button class="pri" data-drv="pizza">${ico('car')}給司機看</button></div></div>
+<div class="perf">${T2('座位','可要求河景')}${inp('rb3','訂位編號','例如 ABC123')}<button class="pri alt" data-fp="CONFIRMATION · 確認編號|rb3|Pizza 4P\'s · 20:30 · 2 位">全螢幕出示編號</button><button class="pri" data-drv="pizza">${ico('car')}給司機看</button></div></div>
 <div class="pass"><div class="tt"><span class="lb">訂製 · 韓市場二樓</span><span class="adm">ÁO DÀI</span></div><h3>奧黛訂單</h3><p class="m">先談妥總價（包褲、裡布、改身），只付訂金，拍下單據。</p>
-<div class="perf"><div class="g2">${inp('ao1','攤位號碼')}${inp('ao2','取衣時間')}${inp('ao3','兩套總價（盾）')}${inp('ao4','已付訂金（盾）')}</div><p class="m" id="aobal"></p></div></div>
-<div class="pass"><div class="tt"><span class="lb">保險及其他</span></div><div class="perf" style="border:0;margin-top:0;padding-top:4px">${inp('rb5','旅遊保險緊急電話')}${inp('rb6','其他備註')}</div></div>`;
+<div class="perf"><div class="g2">${inp('ao1','攤位號碼','例如 B2-15')}${inp('ao2','取衣時間','例如 27 日 17:00')}${inp('ao3','兩套總價（盾）','例如 1,200,000')}${inp('ao4','已付訂金（盾）','例如 500,000')}</div><p class="m" id="aobal"></p></div></div>
+<div class="pass"><div class="tt"><span class="lb">保險及其他</span></div><div class="perf" style="border:0;margin-top:0;padding-top:4px">${inp('rb5','旅遊保險緊急電話','例如 +852 2345 6789')}${inp('rb6','其他備註')}</div></div>`;
 for(const e of $('wl').querySelectorAll('[data-k]'))e.value=tv(e.dataset.k,'');aoBal()}
 const aoBal=()=>{const t=num(tv('ao3','')),p=num(tv('ao4',''));$('aobal')&&($('aobal').textContent=t?`取衣時尚欠 ${fmt(t-p)} 盾（約 HK$${fmt((t-p)/rate())}）`:'')};
 
@@ -384,15 +386,16 @@ addEventListener('claude:export',e=>e.detail?.setRows?.('#pl',P.map(p=>({類別:
 
 const F=['sd','st','sn','ea','ec','ek','ep','en','ed','es','q'];
 window.claude?.hot?.snapshot?.(()=>({day,cx,f:F.map(i=>$(i).value)}));
-const applyWx=j=>{try{const d=j.daily;d.time.forEach((t,k)=>{const i=+t.slice(8,10)-25;if(i<0||i>4)return;const w=WD[i],pr=Math.round(d.precipitation_probability_max[k]);w[6]=Math.abs(pr-w[3])>30;w[0]=Math.round(d.temperature_2m_max[k]);w[1]=Math.round(d.temperature_2m_min[k]);w[3]=pr;w[2]=pr>=50?'有雨':pr>=25?'陰天':w[2]==='有雨'||w[2]==='陰天'?'大致天晴':w[2]});WDU=j._at||''}catch(e){}};
+const applyWx=j=>{try{const d=j.daily;d.time.forEach((t,k)=>{const i=+t.slice(8,10)-25;if(i<0||i>4)return;const w=WD[i],raw=d.precipitation_probability_max[k];d.temperature_2m_max[k]!=null&&(w[0]=Math.round(d.temperature_2m_max[k]));d.temperature_2m_min[k]!=null&&(w[1]=Math.round(d.temperature_2m_min[k]));if(raw==null)return;const pr=Math.round(raw);w[6]=Math.abs(pr-w[3])>30;w[3]=pr;w[2]=pr>=50?'有雨':pr>=25?'陰天':w[2]==='有雨'||w[2]==='陰天'?'大致天晴':w[2]});WDU=j._at||''}catch(e){}};
 try{const c=JSON.parse(localStorage.getItem('danang_wx')||'null');if(c)applyWx(c)}catch(e){}
 if(!window.claude)fetch('https://api.open-meteo.com/v1/forecast?latitude=16.05&longitude=108.2&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FHo_Chi_Minh&start_date=2026-12-25&end_date=2026-12-29').then(r=>r.json()).then(j=>{if(!j.daily)return;j._at=new Date().toLocaleString('zh-HK',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});try{localStorage.setItem('danang_wx',JSON.stringify(j))}catch(e){}applyWx(j);draw()}).catch(()=>{});
 const start=d=>{if(d?.f){day=d.day|0;cx=d.cx||'';F.forEach((i,n)=>{if(d.f[n]!=null)$(i).value=d.f[n]})}draw();drawPlaces();route();clk()};
 start();setInterval(()=>{clk();if(!$('p-plan').hidden&&!document.querySelector('dialog[open]'))drawPlan()},30000);window.claude?.hot?.ready?.(d=>{if(d?.f)start(d)});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const API='https://script.google.com/macros/s/AKfycbxzzac6FfgGka9220y26AqbCkN4AIMsFwCqB_G-X6tN0-5gzcBIQ60mAU4j-8npduEB/exec';
 let TK='';try{const u=new URLSearchParams(location.search).get('k');if(u){localStorage.setItem('danang_k',u);history.replaceState(null,'',location.pathname+location.hash)}TK=localStorage.getItem('danang_k')||''}catch(e){}
 const syncNote=t=>{const e=$('sync');if(e)e.textContent=t};
-function remoteDb(){if(!TK){syncNote('未連接雲端：用帶密鑰的連結打開一次，兩部手機就會同步。');return null}
+function remoteDb(){if(!TK){syncNote('只存在這部手機。用分享連結打開一次，就會和另一半同步。');return null}
 const subs=[];let busy=false;
 const pull=async()=>{if(busy)return;busy=true;try{const r=await fetch(API+'?action=trip_all&k='+encodeURIComponent(TK));const j=await r.json();if(!j.ok)throw 0;const by={};for(const c of C)by[c]=[];for(const[p,v]of Object.entries(j.docs||{})){const[c,id]=p.split('/');if(by[c])by[c].push({id,data:()=>v})}for(const[c,cb]of subs)cb({metadata:{fromCache:false},docs:by[c]});const np=Object.keys(pend).length;if(np)Object.keys(pend).forEach(push);syncNote('雲端同步 · '+new Date().toLocaleTimeString('zh-HK',{hour:'2-digit',minute:'2-digit',hour12:false})+' 更新'+(np?` · ${np} 項待上傳`:''))}catch(e){syncNote('暫時連不上雲端，資料先存在手機，有網絡後自動上傳。')}busy=false};
 const send=(path,data)=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'trip_put',k:TK,path,data})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error)});
