@@ -1,9 +1,11 @@
 /* 網店收單後端現行計價（2026-11-25 由 Apps Script 編輯器第 9 版複製；只含計價部分）。
-   2026-12-02：第 10 版＝第 9 版＋shop-backend-patch.gs＋早鳥截止日延至 2026-12-15（老闆指示），此處同步。 */
+   2026-12-02：第 10 版＝第 9 版＋shop-backend-patch.gs＋早鳥截止日延至 2026-12-15（老闆指示），此處同步。
+   2026-12-24：第 12 版＝SHOP_CATALOG 加入短袖訓練服 'team-ss-top'（$100，7XS–XS，單件計價；老闆 24/12「我們還沒把短袖訓練服放進官網」），此處同步。 */
 var SHOP_EARLY_END = new Date('2026-12-15T23:59:59+08:00');
 var KIDS_ADULT = ['7XS','6XS','5XS','4XS','3XS','2XS','XS','S','M','L'];
 var SOCK_SIZES = ['兒童均碼','成人均碼'];
 var SHOP_CATALOG = {
+  'team-ss-top':   { name: '短袖訓練服', early: 100, regular: 100, sizes: ['7XS','6XS','5XS','4XS','3XS','2XS','XS'] },
   'winter-ls-top': { name: '冬季長袖訓練服', early: 120, regular: 140, sizes: KIDS_ADULT },
   'winter-jacket': { name: '冬季立領外套', early: 199, regular: 230, sizes: KIDS_ADULT },
   'jogger-pants':  { name: '黑色訓練長褲', early: 180, regular: 200, sizes: KIDS_ADULT },
