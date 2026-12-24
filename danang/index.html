@@ -82,7 +82,7 @@ li.done .st h3{color:var(--mute);text-decoration:line-through;text-decoration-co
 .cats{margin-top:8px}.cat{display:grid;grid-template-columns:52px minmax(0,1fr) 80px;gap:12px;align-items:center;padding:6px 0;font-size:14px}.cat i{height:4px;background:var(--ac);border-radius:2px;display:block;min-width:3px}.cat span:last-child{text-align:right}
 </style>
 <section id="p-money" hidden><div class="w"><div class="band"><span class="lb">記帳</span><h2>兩人支出</h2></div>
-<div class="tot"><span class="m">合共</span><b id="sum"></b><p class="owe" id="owe"></p><button class="sec" id="settle" hidden>已經找數，記錄結清</button><p class="m" id="budt"></p><div class="bud" id="budw"><i id="budi"></i></div></div>
+<div class="tot"><span class="m">合共</span><b id="sum"></b><p class="owe" id="owe"></p><p class="m" id="sync"></p><button class="sec" id="settle" hidden>已經找數，記錄結清</button><p class="m" id="budt"></p><div class="bud" id="budw"><i id="budi"></i></div></div>
 <div class="mact"><button class="pri" id="addx"><svg class="ic"><use href="#i-plus"/></svg>記一筆</button><button class="pri" id="opcalc"><svg class="ic"><use href="#i-calc"/></svg>計算機</button></div>
 <div class="pd" id="pd"></div><div class="cats" id="cats"></div>
 <div class="sec-h"><h3>帳目</h3><span class="m">按一下可修改</span></div><ul class="ex" id="el"></ul>
@@ -385,7 +385,16 @@ const F=['sd','st','sn','ea','ec','ek','ep','en','ed','es','q'];
 window.claude?.hot?.snapshot?.(()=>({day,cx,f:F.map(i=>$(i).value)}));
 const start=d=>{if(d?.f){day=d.day|0;cx=d.cx||'';F.forEach((i,n)=>{if(d.f[n]!=null)$(i).value=d.f[n]})}draw();drawPlaces();route();clk()};
 start();setInterval(()=>{clk();if(!$('p-plan').hidden&&!document.querySelector('dialog[open]'))drawPlan()},30000);window.claude?.hot?.ready?.(d=>{if(d?.f)start(d)});
-(async()=>{try{db=await window.claude?.use?.('db')||null;if(!db)return;
+const API='https://script.google.com/macros/s/AKfycbxzzac6FfgGka9220y26AqbCkN4AIMsFwCqB_G-X6tN0-5gzcBIQ60mAU4j-8npduEB/exec';
+let TK='';try{const u=new URLSearchParams(location.search).get('k');if(u){localStorage.setItem('danang_k',u);history.replaceState(null,'',location.pathname+location.hash)}TK=localStorage.getItem('danang_k')||''}catch(e){}
+const syncNote=t=>{const e=$('sync');if(e)e.textContent=t};
+function remoteDb(){if(!TK){syncNote('未連接雲端：用帶密鑰的連結打開一次，兩部手機就會同步。');return null}
+const subs=[];let busy=false;
+const pull=async()=>{if(busy)return;busy=true;try{const r=await fetch(API+'?action=trip_all&k='+encodeURIComponent(TK));const j=await r.json();if(!j.ok)throw 0;const by={};for(const c of C)by[c]=[];for(const[p,v]of Object.entries(j.docs||{})){const[c,id]=p.split('/');if(by[c])by[c].push({id,data:()=>v})}for(const[c,cb]of subs)cb({metadata:{fromCache:false},docs:by[c]});syncNote('雲端同步 · '+new Date().toLocaleTimeString('zh-HK',{hour:'2-digit',minute:'2-digit',hour12:false})+' 更新')}catch(e){syncNote('暫時連不上雲端，資料先存在手機，有網絡後自動上傳。')}busy=false};
+const send=(path,data)=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'trip_put',k:TK,path,data})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error)});
+setTimeout(pull,50);setInterval(()=>{if(!document.hidden)pull()},20000);addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});addEventListener('online',()=>{Object.keys(pend).forEach(push);pull()});
+return{doc:path=>({set:v=>send(path,v),delete:()=>send(path,null)}),collection:c=>({onSnapshot:(cb,er)=>{subs.push([c,cb]);return()=>{}}})}}
+(async()=>{try{db=(window.claude?.use?await window.claude.use('db'):null)||remoteDb();if(!db)return;
 for(const c of C)db.collection(c).onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const o={};for(const x of s.docs)o[x.id]=x.data();for(const k in pend){const[a,b]=k.split('/');if(a===c){if(pend[k]===null)delete o[b];else o[b]=pend[k]}}S[c]=o;keep();draw();if(!$('p-wallet').hidden)drawWallet()},()=>{});
 Object.keys(pend).forEach(push)}catch(e){}})();
 }
